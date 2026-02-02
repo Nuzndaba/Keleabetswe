@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Keleabetswe 💖</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffd1dc, #ff9a9e);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 45px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow:
+        0 0 25px rgba(255, 77, 109, 0.4),
+        0 20px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+      animation: floatCard 3s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      color: #ff2f68;
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+      color: white;
+      margin-right: 20px;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+    }
+
+    #noBtn {
+      background-color: #e0e0e0;
+      position: absolute;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body onclick="startMusic()">
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Keleabetswe 💕</h1>
+    <p>
+      From the moment you came into my life,<br>
+      everything felt warmer and brighter ✨<br><br>
+      Will you make me the happiest<br>
+      and be my Valentine? 💖
+    </p>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💘</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const music = document.getElementById("bgMusic");
+    let musicStarted = false;
+
+    function startMusic() {
+      if (!musicStarted) {
+        music.play();
+        musicStarted = true;
+      }
+    }
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background: radial-gradient(circle, #ff85a2, #ff4d6d);
+          color:white;
+          font-size:34px;
+          font-family:'Segoe UI', sans-serif;
+          text-align:center;
+          padding:30px;">
+          💖🥰 KELEABETSWE 🥰💖<br><br>
+          Thank you for choosing yes lol even when you didn't have a choice 💕<br>
+          I can't wait to see you.
+	        Our story has no ending- only forever
+          Ndabezitha🌹<br><br>
+          ❤️
+        </div>
+      `;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 350);
+
+    // Sparkles
+    setInterval(() => {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 2000);
+    }, 300);
+  </script>
+
+</body>
+</html>
